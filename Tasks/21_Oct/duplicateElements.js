@@ -15,18 +15,15 @@ if (n <= 0 || arr.length !== n || arr.some(value => !Number.isInteger(value))) {
         }
     }
 
-    // Collect duplicate elements
-    const duplicates = [];
-    for (const [element, count] of frequency) {
+    // Print duplicate elements in reverse order
+    let found = false;
+    for (const [element, count] of [...frequency].reverse()) {
         if (count > 1) {
-            duplicates.unshift(element); // push - to add value in the end. unshift - to add value in the beginning
+            console.log(element);
+            found = true;
         }
     }
-
-    // Print duplicates in a single line
-    if (duplicates.length > 0) {
-        console.log(duplicates.join(' '));
-    } else {
+    if (!found) {
         console.log("No duplicates found");
     }
 }
@@ -35,7 +32,7 @@ if (n <= 0 || arr.length !== n || arr.some(value => !Number.isInteger(value))) {
 
 /*
 
-To display output in different line
+To display output in same line in reverse order
 
 const input = require('fs').readFileSync(0, 'utf8').trim().split(/\s+/).map(Number);
 const n = input[0];
@@ -54,17 +51,20 @@ if (n <= 0 || arr.length !== n || arr.some(value => !Number.isInteger(value))) {
         }
     }
 
-    // Print only duplicate elements
-    let found = false;
+    // Collect duplicate elements
+    const duplicates = [];
     for (const [element, count] of frequency) {
         if (count > 1) {
-            console.log(element);
-            found = true;
+            duplicates.unshift(element); // push - to add value in the end. unshift - to add value in the beginning
         }
     }
-    if (!found) {
+
+    // Print duplicates in a single line
+    if (duplicates.length > 0) {
+        console.log(duplicates.join(' '));
+    } else {
         console.log("No duplicates found");
     }
 }
-
+    
 */
